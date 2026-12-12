@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Mantém o endereço /api/chat usado pela interface, encaminhando-o à função Netlify.
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = true
+
+# Fallback para rotas da aplicação React (SPA).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
